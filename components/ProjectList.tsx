@@ -42,7 +42,7 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
         ))}
       </div>
       <p className={styles.note}>
-        개인 프로젝트는 역할 줄에 표시했고, 측정하지 않은 수치는 싣지 않았습니다.
+        개인 프로젝트는 역할 줄에 표시했고 측정하지 않은 수치는 싣지 않았습니다.
       </p>
       {/* 필터를 바꾸면 이 영역의 글이 바뀌고, 스크린 리더가 바뀐 내용을 읽어 준다. */}
       <p role="status" className="sr-only">

@@ -20,8 +20,8 @@ export default function CmsPreviewPage() {
       }}
     >
       <h1>CMS 컴포넌트 미리보기</h1>
-      <p>샘플 데이터예요. 서버에 저장되지 않고, 개인이 만든 데모예요.</p>
-      <p>타입 25개를 담은 데모예요.</p>
+      <p>개인이 만든 데모예요. 샘플 데이터를 쓰고 서버에는 저장하지 않아요.</p>
+      <p>컴포넌트 타입 25개를 담았어요.</p>
       <CmsPreview />
       <Link href="/">처음으로 돌아가기</Link>
     </main>
