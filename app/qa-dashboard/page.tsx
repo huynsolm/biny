@@ -20,7 +20,7 @@ export default function QaDashboardPage() {
       }}
     >
       <h1>발행 점검 체크리스트</h1>
-      <p>샘플 데이터예요. 이 브라우저에만 저장되고, 개인이 만든 데모예요.</p>
+      <p>개인이 만든 데모예요. 샘플 데이터를 쓰고 이 브라우저에만 저장해요.</p>
       <QaDashboard />
       <Link href="/">처음으로 돌아가기</Link>
     </main>

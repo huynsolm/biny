@@ -14,7 +14,7 @@ export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p>Next.js로 만들었어요.</p>
+        <p>Next.js로 만들었습니다.</p>
         <p>
           <a href={REPO} target="_blank" rel="noopener noreferrer">
             저장소 보기 (새 탭)
