@@ -37,7 +37,7 @@ a {
   color: inherit;
 }
 
-/* 움직임은 색과 밑줄뿐이다. */
+/* 올렸을 때의 움직임은 색과 밑줄뿐이다. */
 a,
 button {
   transition:
@@ -45,6 +45,16 @@ button {
     background-color var(--motion-fast) ease-out,
     border-color var(--motion-fast) ease-out,
     text-decoration-color var(--motion-fast) ease-out;
+}
+
+/* 누르는 순간 바로 반응한다(전환 시간 없음). 버튼은 살짝 작아지고, 링크와 접힘 제목은 옅어진다. */
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+a:active,
+summary:active {
+  opacity: 0.6;
 }
 
 code,
@@ -82,6 +92,12 @@ pre {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+
+  /* 동작 줄이기: 크기 변화 대신 옅어지는 것으로 알린다. */
+  button:not(:disabled):active {
+    transform: none;
+    opacity: 0.6;
   }
 }
 
