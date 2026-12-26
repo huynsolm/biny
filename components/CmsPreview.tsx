@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CmsExample } from "@/lib/cms/examples";
 import { renderHtml } from "@/lib/cms/format";
 import { buildPreviewDocument } from "@/lib/cms/preview";
 import { CMS_TYPES, getType } from "@/lib/cms/registry";
@@ -19,10 +20,12 @@ const PC_WIDTH = 1100;
 const PREVIEW_HEIGHT_REM = 32;
 const MIN_SCALE = 0.5;
 
-export default function CmsPreview() {
-  const [typeId, setTypeId] = useState(CMS_TYPES[0].id);
+export default function CmsPreview({ example }: { example?: CmsExample }) {
+  const [typeId, setTypeId] = useState(example?.typeId ?? CMS_TYPES[0].id);
   // 타입마다 입력값을 따로 메모리에 둔다. 처음 여는 타입은 기본값으로 시작하고, 타입을 오가도 입력이 남는다.
-  const [store, setStore] = useState<Record<string, Values>>({});
+  const [store, setStore] = useState<Record<string, Values>>(() =>
+    example ? { [example.typeId]: example.values } : {},
+  );
   const [copyMessage, setCopyMessage] = useState("");
   // 미리보기 폭: PC는 영역 전체 폭, 모바일은 360px. 타입의 PC/모바일 이미지와 배치가 iframe 폭에 따라 바뀐다.
   const [previewWidth, setPreviewWidth] = useState<PreviewWidth>("pc");
@@ -63,6 +66,7 @@ export default function CmsPreview() {
 
   return (
     <div className={styles.root}>
+      {example && <p>{example.note}</p>}
       <div className={styles.columns}>
         <section className={styles.panel} aria-labelledby="cms-form-heading">
           <h2 id="cms-form-heading" className={styles.heading}>

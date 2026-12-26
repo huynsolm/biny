@@ -19,6 +19,17 @@ export default function SiteHeader() {
             <li>
               <Link href="/#contact">contact</Link>
             </li>
+            <li>
+              <a
+                href="https://huynsolm.github.io/homepage-clinic/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.sister}
+              >
+                홈페이지 진료실 <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (새 탭)</span>
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import CmsPreview from "@/components/CmsPreview";
+import CmsPreviewFromUrl from "@/components/CmsPreviewFromUrl";
 
 export const metadata: Metadata = {
   title: "CMS 컴포넌트 미리보기 | 김영빈",
@@ -22,7 +24,9 @@ export default function CmsPreviewPage() {
       <h1>CMS 컴포넌트 미리보기</h1>
       <p>개인이 만든 데모예요. 샘플 데이터를 쓰고 서버에는 저장하지 않아요.</p>
       <p>컴포넌트 타입 25개를 담았어요.</p>
-      <CmsPreview />
+      <Suspense fallback={<CmsPreview />}>
+        <CmsPreviewFromUrl />
+      </Suspense>
       <Link href="/">처음으로 돌아가기</Link>
     </main>
   );
