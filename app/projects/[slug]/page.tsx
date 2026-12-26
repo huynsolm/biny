@@ -34,21 +34,21 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main id="main" className={`container ${styles.page}`}>
-      <Link href="/#projects" className={`label ${styles.back}`}>
-        &larr; projects
+      <Link href="/#projects" className={styles.back}>
+        &larr; 프로젝트
       </Link>
       <header className={styles.header}>
-        <p className={`label ${styles.kind}`}>{meta.kind}</p>
+        <p className={styles.kind}>{meta.kind === "publishing" ? "퍼블리싱" : "프론트엔드"}</p>
         <h1 className={styles.title}>{meta.title}</h1>
         <p className={styles.summary}>{meta.summary}</p>
         <dl className={styles.facts}>
           <div>
-            <dt className="label">role</dt>
+            <dt>역할</dt>
             <dd>{meta.role}</dd>
           </div>
           <div>
-            <dt className="label">stack</dt>
-            <dd className="label">{meta.stack.join(" / ")}</dd>
+            <dt>사용 기술</dt>
+            <dd>{meta.stack.join(" / ")}</dd>
           </div>
         </dl>
         {(meta.liveUrl || meta.repoUrl) && (

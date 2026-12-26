@@ -34,7 +34,7 @@ export default function Operations() {
       className={`container ${styles.operations}`}
       aria-labelledby="operations-title"
     >
-      <SectionHeading id="operations-title" number="04" name="operations" />
+      <SectionHeading id="operations-title" title="운영해 온 일" />
       <ul className={styles.areas}>
         {AREAS.map((area) => (
           <li key={area.title} className={styles.area}>

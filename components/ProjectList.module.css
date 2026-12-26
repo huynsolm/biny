@@ -2,17 +2,18 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin: var(--space-4) 0 var(--space-3);
 }
 
 .filter {
   min-height: 2.75rem;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-line);
-  background: transparent;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-control);
+  border-radius: 4px;
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -21,46 +22,40 @@
 }
 
 .filter[aria-pressed="true"] {
-  background: var(--color-accent);
   border-color: var(--color-accent);
+  background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-3);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.note {
+  margin-bottom: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 
 .empty {
   padding: var(--space-4);
-  border: 1px dashed var(--color-line);
-  color: var(--color-text-muted);
-}
-
-.note {
-  margin-bottom: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+  background: var(--color-surface);
 }
 
 .groups {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .groupLabel {
-  margin-bottom: var(--space-3);
-  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
   color: var(--color-accent);
+  font-weight: 600;
 }
 
-.more {
-  border: 1px dashed var(--color-line);
+.list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .summary {
@@ -68,10 +63,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: 2.75rem;
-  padding: 0 var(--space-3);
+  min-height: 3.5rem;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-accent);
-  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
 }
@@ -82,15 +78,13 @@
 
 .summary::after {
   content: "+";
-  font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 1.5rem;
 }
 
 .more[open] > .summary::after {
   content: "−";
 }
 
-.more > .list {
-  padding: var(--space-3);
-  padding-top: var(--space-2);
+.more > .list > li:first-child > * {
+  border-top: 0;
 }

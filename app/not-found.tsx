@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className={`container ${styles.page}`}>
-      <p className={`label ${styles.status}`}>status: 404;</p>
+      <p className={styles.status}>404</p>
       <div className={styles.box}>
         <h1 className={styles.title}>찾으시는 페이지가 없어요.</h1>
         <p className={styles.text}>주소가 바뀌었거나 잘못 입력되었을 수 있어요.</p>

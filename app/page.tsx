@@ -18,12 +18,12 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <About />
-      <Career />
       <section id="projects" className={`container ${styles.projects}`} aria-labelledby="projects-title">
-        <SectionHeading id="projects-title" number="03" name="projects" />
+        <SectionHeading id="projects-title" title="프로젝트" />
         <ProjectList projects={projects} />
       </section>
+      <About />
+      <Career />
       <Operations />
       <Skills />
       <Method />

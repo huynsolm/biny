@@ -25,6 +25,11 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
   const visible = filterProjects(projects, filter);
   // 필터를 먼저 적용하고 나서 묶으므로, 필터 뒤에도 두 묶음의 개수가 맞는다.
   const { featured, experiments } = groupProjects(visible);
+  const renderItem = (project: ProjectMeta) => (
+    <li key={project.slug}>
+      <ProjectCard project={project} />
+    </li>
+  );
 
   return (
     <div>
@@ -54,13 +59,9 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
         <div className={styles.groups}>
           {featured.length > 0 && (
             <div>
-              <p className={`label ${styles.groupLabel}`}>대표 프로젝트 · {featured.length}</p>
+              <p className={styles.groupLabel}>대표 프로젝트 · {featured.length}</p>
               <ul className={styles.list} aria-label="대표 프로젝트">
-                {featured.map((project) => (
-                  <li key={project.slug}>
-                    <ProjectCard project={project} />
-                  </li>
-                ))}
+                {featured.map(renderItem)}
               </ul>
             </div>
           )}
@@ -68,14 +69,10 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
           {experiments.length > 0 && (
             <details className={styles.more}>
               <summary className={styles.summary}>
-                <span className="label">작은 도구와 실험 · {experiments.length}</span>
+                <span>작은 도구와 실험 · {experiments.length}</span>
               </summary>
               <ul className={styles.list} aria-label="작은 도구와 실험">
-                {experiments.map((project) => (
-                  <li key={project.slug}>
-                    <ProjectCard project={project} />
-                  </li>
-                ))}
+                {experiments.map(renderItem)}
               </ul>
             </details>
           )}

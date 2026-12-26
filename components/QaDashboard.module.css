@@ -19,7 +19,7 @@
 }
 
 .summary {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.875rem;
   color: var(--color-text-muted);
 }
@@ -36,7 +36,7 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-3);
-  border: 1px dashed var(--color-line);
+  background: var(--color-surface);
 }
 
 .heading {
@@ -96,8 +96,8 @@
 
 .badge {
   flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
 }
 
 .button {
@@ -177,7 +177,7 @@
 
 .legend {
   padding: 0 var(--space-2) 0 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--color-accent);
 }
 

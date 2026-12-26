@@ -12,11 +12,6 @@ html {
 body {
   margin: 0;
   background-color: var(--color-bg);
-  /* 방안지 격자: 장식이 아니라 "도면 노트" 콘셉트의 일부라서 선 두 겹으로만 그린다. */
-  background-image:
-    linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -28,7 +23,8 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-weight: 600;
+  text-wrap: balance;
   line-height: 1.25;
   margin: 0;
 }
@@ -41,7 +37,16 @@ a {
   color: inherit;
 }
 
-.label,
+/* 움직임은 색과 밑줄뿐이다. */
+a,
+button {
+  transition:
+    color var(--motion-fast) ease-out,
+    background-color var(--motion-fast) ease-out,
+    border-color var(--motion-fast) ease-out,
+    text-decoration-color var(--motion-fast) ease-out;
+}
+
 code,
 pre {
   font-family: var(--font-mono);
@@ -60,7 +65,6 @@ pre {
   padding: var(--space-2) var(--space-3);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
@@ -84,29 +88,13 @@ pre {
 .container {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0 var(--space-3);
+  padding: 0 var(--gutter);
 }
 
 /* 코드 블록이 길어도 페이지가 아니라 블록 안에서만 가로로 스크롤되게 한다. */
 pre {
   max-width: 100%;
   overflow-x: auto;
-}
-
-/* 섹션 사이 눈금자: 10px마다 눈금이 있는 도면의 자 모양. 히어로 다음 섹션부터 붙는다. */
-main > section:not(:first-child)::before {
-  content: "";
-  display: block;
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 8px;
-  margin-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-line);
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--color-line) 0 1px,
-    transparent 1px 10px
-  );
 }
 
 /* 화면에는 안 보이지만 스크린 리더는 읽는다. 필터 결과 안내처럼 시각적으로 이미 드러난 변화를 소리로 알릴 때 쓴다. */

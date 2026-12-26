@@ -14,11 +14,11 @@ const ITEMS: { period: string; title: string; detail?: string }[] = [
 export default function Career() {
   return (
     <section id="career" className={`container ${styles.career}`} aria-labelledby="career-title">
-      <SectionHeading id="career-title" number="02" name="career" />
+      <SectionHeading id="career-title" title="경력" />
       <ol className={styles.list}>
         {ITEMS.map((item) => (
           <li key={item.title} className={styles.item}>
-            <span className={`label ${styles.period}`}>{item.period}</span>
+            <span className={styles.period}>{item.period}</span>
             <div>
               <p className={styles.title}>{item.title}</p>
               {item.detail && <p className={styles.detail}>{item.detail}</p>}

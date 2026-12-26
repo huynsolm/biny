@@ -11,15 +11,10 @@ const STEPS = [
 export default function Method() {
   return (
     <section id="method" className={`container ${styles.method}`} aria-labelledby="method-title">
-      <SectionHeading id="method-title" number="06" name="method" />
+      <SectionHeading id="method-title" title="일하는 방식" />
       <ol className={styles.steps}>
-        {STEPS.map((step, index) => (
-          <li key={step} className={styles.step}>
-            <span className={`label ${styles.number}`} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <p>{step}</p>
-          </li>
+        {STEPS.map((step) => (
+          <li key={step}>{step}</li>
         ))}
       </ol>
     </section>

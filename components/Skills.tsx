@@ -16,12 +16,12 @@ const GROUPS: { label: string; items: string[] }[] = [
 export default function Skills() {
   return (
     <section id="skills" className={`container ${styles.skills}`} aria-labelledby="skills-title">
-      <SectionHeading id="skills-title" number="05" name="stack" />
+      <SectionHeading id="skills-title" title="다루는 기술" />
       <dl className={styles.list}>
         {GROUPS.map((group) => (
           <div key={group.label} className={styles.row}>
             <dt>{group.label}</dt>
-            <dd className="label">{group.items.join(" / ")}</dd>
+            <dd>{group.items.join(", ")}</dd>
           </div>
         ))}
       </dl>

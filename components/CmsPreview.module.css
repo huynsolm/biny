@@ -16,7 +16,7 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-3);
-  border: 1px dashed var(--color-line);
+  background: var(--color-surface);
 }
 
 .heading {
@@ -68,7 +68,7 @@ textarea.control {
 .legend {
   padding-right: var(--space-2);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--color-accent);
 }
 
@@ -189,7 +189,7 @@ textarea.control {
 
 .axis {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 

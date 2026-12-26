@@ -20,7 +20,7 @@ export default function SiteFooter() {
             저장소 보기 (새 탭)
           </a>
         </p>
-        <p className={`label ${styles.built}`}>마지막 배포 {BUILT_AT}</p>
+        <p className={styles.built}>마지막 배포 {BUILT_AT}</p>
       </div>
     </footer>
   );

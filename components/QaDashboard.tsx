@@ -274,7 +274,7 @@ export default function QaDashboard() {
             <>
               {GROUPS.map((group) => (
                 <fieldset key={group.id} className={styles.group}>
-                  <legend className={`label ${styles.legend}`}>{group.label}</legend>
+                  <legend className={styles.legend}>{group.label}</legend>
                   {CHECKLIST.filter((item) => item.group === group.id).map((item) => {
                     const selectId = `item-${selectedPage.id}-${item.id}`;
                     return (

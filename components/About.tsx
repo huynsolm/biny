@@ -6,10 +6,10 @@ const OLD_PORTFOLIO = "https://team-library.biny.cloud/portfolio-recruiting-2026
 export default function About() {
   return (
     <section id="about" className={`container ${styles.about}`} aria-labelledby="about-title">
-      <SectionHeading id="about-title" number="01" name="about" />
+      <SectionHeading id="about-title" title="소개" />
       <div className={styles.body}>
         <p>
-          병원 홈페이지와 기업 사이트, 와인 브랜드 사이트까지 웹 퍼블리셔로 일해 왔습니다.
+          웹 퍼블리셔로 병원 홈페이지, 기업 사이트, 와인 브랜드 사이트를 만들었습니다.
           작업할 때는 시맨틱 마크업과 반응형 구현, 키보드와 브라우저 점검을 기준으로 삼았습니다.
         </p>
         <p>

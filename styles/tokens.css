@@ -1,14 +1,18 @@
 :root {
-  --color-bg: #12304f;
-  --color-bg-grid: #1d416a;
-  --color-line: #3e6a98;
-  --color-text: #f2f6fa;
-  --color-text-muted: #9db8d6;
-  --color-accent: #ffe14d;
-  --color-on-accent: #12304f;
+  /* 병원 안내판: 흰 바탕, 먹색 글자, 초록 한 색. 값의 쓰임은 MASTER.md 참고. */
+  --color-bg: #ffffff;
+  --color-surface: #f3f6f4;
+  --color-line: #d5ddd8;
+  --color-control: #6f7a73;
+  --color-text: #1d2420;
+  --color-text-muted: #56605a;
+  --color-accent: #1f5c45;
+  --color-accent-hover: #16432f;
+  --color-on-accent: #ffffff;
 
-  --font-body: var(--font-noto-sans-kr), "Noto Sans KR", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+  /* 고정폭 글꼴은 실제 코드(HTML 소스, pre, code)에만 쓴다. */
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -17,6 +21,7 @@
   --space-5: 3rem;
   --space-6: 6rem;
 
-  --content-max: 60rem;
-  --grid-size: 20px;
+  --content-max: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --motion-fast: 150ms;
 }

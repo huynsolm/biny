@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans_KR } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
-// 한글 본문과 영문 라벨/코드 글꼴을 분리한다. 모노스페이스 글꼴은 대개 한글을 못 그려서
-// 섞어 쓰면 브라우저가 임의의 글꼴로 대체해 높이와 굵기가 어긋난다.
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
+// 한글과 영문을 한 가족으로 그린다. 디자인 규칙은 MASTER.md에 있다.
+const plex = IBM_Plex_Sans_KR({ variable: "--font-plex", weight: ["400", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "김영빈 | 포트폴리오",
@@ -31,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} ${jetbrainsMono.variable}`}>
+    <html lang="ko" className={plex.variable}>
       <body>
         <a href="#main" className="skip-link">
           본문으로 건너뛰기

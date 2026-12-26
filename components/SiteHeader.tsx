@@ -6,18 +6,18 @@ export default function SiteHeader() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand}>
-          ~/kim-youngbin
+          김영빈
         </Link>
         <nav aria-label="주요 섹션">
           <ul className={styles.nav}>
             <li>
-              <Link href="/#about">about</Link>
+              <Link href="/#about">소개</Link>
             </li>
             <li>
-              <Link href="/#projects">projects</Link>
+              <Link href="/#projects">프로젝트</Link>
             </li>
             <li>
-              <Link href="/#contact">contact</Link>
+              <Link href="/#contact">연락처</Link>
             </li>
             <li>
               <a

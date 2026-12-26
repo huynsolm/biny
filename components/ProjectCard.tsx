@@ -4,37 +4,43 @@ import type { ProjectMeta } from "@/lib/types";
 import styles from "./ProjectCard.module.css";
 
 const KIND_LABEL: Record<ProjectMeta["kind"], string> = {
-  publishing: "publishing",
-  frontend: "frontend",
+  publishing: "퍼블리싱",
+  frontend: "프론트엔드",
 };
 
 export default function ProjectCard({ project }: { project: ProjectMeta }) {
   return (
     <article className={styles.card}>
-      {project.image && (
+      {project.image ? (
         <div className={styles.thumb}>
           <Image
             src={project.image}
             alt={project.imageAlt ?? ""}
             fill
-            sizes="(min-width: 60rem) 28rem, (min-width: 40rem) 45vw, 100vw"
+            sizes="(min-width: 48rem) 16rem, 100vw"
             className={styles.thumbImage}
           />
         </div>
+      ) : (
+        // 캡처가 없는 항목은 같은 자리에 종류를 적어 글의 왼쪽 선을 맞춘다.
+        <p className={styles.noImage} aria-hidden="true">
+          {KIND_LABEL[project.kind]}
+        </p>
       )}
-      <p className={`label ${styles.kind}`}>{KIND_LABEL[project.kind]}</p>
+      <div className={styles.text}>
       <h3 className={styles.title}>
         <Link href={`/projects/${project.slug}`} className={styles.link}>
           {project.title}
         </Link>
       </h3>
       <p className={styles.summary}>{project.summary}</p>
-      <p className={styles.role}>{project.role}</p>
-      <ul className={`label ${styles.stack}`} aria-label="사용 기술">
-        {project.stack.map((tech) => (
-          <li key={tech}>{tech}</li>
-        ))}
-      </ul>
+      <p className={styles.meta}>
+        {KIND_LABEL[project.kind]} · {project.role}
+      </p>
+      <p className={styles.meta} aria-label="사용 기술">
+        {project.stack.join(", ")}
+      </p>
+      </div>
     </article>
   );
 }
