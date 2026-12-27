@@ -2,7 +2,6 @@ import About from "@/components/About";
 import Career from "@/components/Career";
 import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
-import Method from "@/components/Method";
 import ProjectList from "@/components/ProjectList";
 import SectionHeading from "@/components/SectionHeading";
 import Skills from "@/components/Skills";
@@ -24,7 +23,6 @@ export default function Home() {
       <About />
       <Career />
       <Skills />
-      <Method />
       <Contact />
     </main>
   );
