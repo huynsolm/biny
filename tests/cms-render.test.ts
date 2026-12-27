@@ -19,7 +19,7 @@ describe("renderHtml (type 01, original markup)", () => {
       '      <img src="/images/cms-sample-m.svg" alt="" class="w-100 d-block d-lg-none"/>',
       "    </div>",
       '    <div class="cms-description-box">',
-      '      <p class="cms-description larger">입력한 내용이 HTML 소스와 미리보기에 바로 반영돼요.</p>',
+      '      <p class="cms-description larger">입력한 내용이 HTML 소스와 미리보기에 바로 반영됩니다.</p>',
       "    </div>",
       "  </div>",
       "</section>",

@@ -18,7 +18,7 @@ const type01: CmsType = {
     title: "제목을 입력해 보세요",
     image: DEFAULT_IMAGE_SRC,
     imageMobile: DEFAULT_MOBILE_IMAGE_SRC,
-    description: "입력한 내용이 HTML 소스와 미리보기에 바로 반영돼요.",
+    description: "입력한 내용이 HTML 소스와 미리보기에 바로 반영됩니다.",
   },
   css: `
     .type01 .cms-inner { gap: 16px; }

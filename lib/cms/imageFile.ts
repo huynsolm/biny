@@ -15,8 +15,8 @@ export function fitSize(width: number, height: number, maxWidth: number): { widt
 
 // 받을 수 있는 파일이면 빈 문자열, 아니면 사용자에게 보여 줄 안내를 돌려준다.
 export function checkImageFile(file: { type: string; size: number }): string {
-  if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) return "PNG, JPG, WebP, GIF 파일만 첨부할 수 있어요.";
-  if (file.size > MAX_FILE_BYTES) return "5MB 이하의 파일만 첨부할 수 있어요.";
+  if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) return "PNG, JPG, WebP, GIF 파일만 첨부할 수 있습니다.";
+  if (file.size > MAX_FILE_BYTES) return "5MB 이하의 파일만 첨부할 수 있습니다.";
   return "";
 }
 
@@ -45,7 +45,7 @@ export async function fileToImageData(file: File): Promise<string> {
   try {
     img = await loadImage(file);
   } catch {
-    throw new Error("이미지를 읽지 못했어요. 다른 파일을 골라 주세요.");
+    throw new Error("이미지를 읽지 못했습니다. 다른 파일을 골라 주세요.");
   }
   const keepAlpha = file.type === "image/png";
   for (const maxWidth of WIDTH_STEPS) {
@@ -54,7 +54,7 @@ export async function fileToImageData(file: File): Promise<string> {
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("이 브라우저에서는 이미지를 줄일 수 없어요.");
+    if (!ctx) throw new Error("이 브라우저에서는 이미지를 줄일 수 없습니다.");
     if (!keepAlpha) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, width, height);
@@ -63,5 +63,5 @@ export async function fileToImageData(file: File): Promise<string> {
     const data = keepAlpha ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.85);
     if (data.length <= IMAGE_DATA_MAX) return data;
   }
-  throw new Error("이미지가 너무 커요. 더 작은 파일을 첨부해 주세요.");
+  throw new Error("이미지가 너무 큽니다. 더 작은 파일을 첨부해 주세요.");
 }

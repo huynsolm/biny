@@ -45,7 +45,7 @@ function readTable(scope: Values, key: string): TableValue | null {
 }
 
 const TABLE_HINT =
-  "열 너비는 auto, 30%, 120px처럼 적어요. 행과 열은 맨 끝에서만 추가하고 지울 수 있고, 칸 병합은 이 데모에서 만들 수 없어요.";
+  "열 너비는 auto, 30%, 120px처럼 적습니다. 행과 열은 맨 끝에서만 추가하고 지울 수 있고, 칸 병합은 이 데모에서 만들 수 없습니다.";
 
 // 입력 정의(fields)를 읽어 폼을 그린다. 타입이 달라도 이 편집기 하나가 맡는다.
 export default function CmsEditor({ fields, values, onChange }: Props) {
@@ -133,7 +133,7 @@ export default function CmsEditor({ fields, values, onChange }: Props) {
           {field.itemLabel} 추가
         </button>
         <p id={`${id}-hint`} className={styles.hint}>
-          {field.itemLabel}은(는) {field.min}개에서 {maxItems(field, depth)}개까지 만들 수 있어요.
+          {field.itemLabel}은(는) {field.min}개에서 {maxItems(field, depth)}개까지 만들 수 있습니다.
         </p>
       </fieldset>
     );
@@ -262,7 +262,7 @@ export default function CmsEditor({ fields, values, onChange }: Props) {
           </button>
         </div>
         <p id={`${id}-hint`} className={styles.hint}>
-          {TABLE_HINT} 표는 최대 {LIMITS.tableRows}행, {LIMITS.tableCols}열까지예요.
+          {TABLE_HINT} 표는 최대 {LIMITS.tableRows}행, {LIMITS.tableCols}열까지입니다.
         </p>
       </fieldset>
     );
@@ -304,7 +304,7 @@ export default function CmsEditor({ fields, values, onChange }: Props) {
                 onChange={(e) => set(e.target.value)}
               />
               <p id={`${id}-hint`} className={styles.hint}>
-                &lt;em&gt;, &lt;strong&gt;, &lt;b&gt;, &lt;i&gt;, &lt;br&gt;만 쓸 수 있어요.
+                &lt;em&gt;, &lt;strong&gt;, &lt;b&gt;, &lt;i&gt;, &lt;br&gt;만 쓸 수 있습니다.
               </p>
             </div>
           );

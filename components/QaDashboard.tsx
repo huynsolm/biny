@@ -19,8 +19,8 @@ import {
 import { STORAGE_KEY, parseStored, serialize } from "@/lib/qa/storage";
 import styles from "./QaDashboard.module.css";
 
-const NOTICE_INVALID = "저장된 내용을 읽지 못해 샘플로 시작했어요.";
-const NOTICE_BLOCKED = "이 브라우저에서는 저장할 수 없어서 새로고침하면 사라져요.";
+const NOTICE_INVALID = "저장된 내용을 읽지 못해 샘플로 시작했습니다.";
+const NOTICE_BLOCKED = "이 브라우저에서는 저장할 수 없어서 새로고침하면 사라집니다.";
 const STATUS_ORDER: ItemStatus[] = ["todo", "pass", "fail", "na"];
 
 function newId(): string {
@@ -158,7 +158,7 @@ export default function QaDashboard() {
 
           {state.pages.length === 0 ? (
             <p className={styles.empty}>
-              페이지가 없어요. 아래에서 추가하거나 샘플로 되돌려 주세요.
+              페이지가 없습니다. 아래에서 추가하거나 샘플로 되돌려 주세요.
             </p>
           ) : (
             <ul className={styles.pageList}>
@@ -230,14 +230,14 @@ export default function QaDashboard() {
               </button>
             </div>
             <p className={styles.hint}>
-              페이지는 최대 {MAX_PAGES}개까지 추가할 수 있어요.
+              페이지는 최대 {MAX_PAGES}개까지 추가할 수 있습니다.
             </p>
           </form>
 
           <div className={styles.resetRow}>
             {pendingReset ? (
               <span className={styles.confirm}>
-                <span>샘플로 되돌릴까요? 지금 내용이 사라져요.</span>
+                <span>샘플로 되돌릴까요? 지금 내용이 사라집니다.</span>
                 <button type="button" className={styles.button} onClick={confirmReset}>
                   되돌리기
                 </button>

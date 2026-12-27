@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "페이지를 찾을 수 없어요 | 김영빈",
+  title: "페이지를 찾을 수 없습니다 | 김영빈",
 };
 
 // 루트 레이아웃 안에서 그려지므로 헤더와 푸터는 그대로 보인다.
@@ -13,8 +13,8 @@ export default function NotFound() {
     <main id="main" className={`container ${styles.page}`}>
       <p className={styles.status}>404</p>
       <div className={styles.box}>
-        <h1 className={styles.title}>찾으시는 페이지가 없어요.</h1>
-        <p className={styles.text}>주소가 바뀌었거나 잘못 입력되었을 수 있어요.</p>
+        <h1 className={styles.title}>찾으시는 페이지가 없습니다.</h1>
+        <p className={styles.text}>주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p>
       </div>
       <p className={styles.actions}>
         <Link href="/" className={styles.primary}>

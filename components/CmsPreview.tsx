@@ -9,8 +9,8 @@ import { normalizeValues, type Values } from "@/lib/cms/schema";
 import CmsEditor from "./CmsEditor";
 import styles from "./CmsPreview.module.css";
 
-const COPY_OK = "복사했어요.";
-const COPY_FAIL = "복사하지 못했어요. 소스 창에서 직접 선택해 복사해 주세요.";
+const COPY_OK = "복사했습니다.";
+const COPY_FAIL = "복사하지 못했습니다. 소스 창에서 직접 선택해 복사해 주세요.";
 
 type PreviewWidth = "pc" | "mobile";
 

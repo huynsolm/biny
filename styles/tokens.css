@@ -12,7 +12,7 @@
 
   --font-body: var(--font-plex), system-ui, sans-serif;
   /* 고정폭 글꼴은 실제 코드(HTML 소스, pre, code)에만 쓴다. */
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, var(--font-body), monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;

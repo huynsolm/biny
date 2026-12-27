@@ -10,7 +10,7 @@ const type15: CmsType = {
     titleField,
     listField("contents", "칸", "칸", [
       { kind: "text", key: "tit", label: "제목" },
-      { kind: "rich", key: "text", label: "문단 (글머리가 없을 때 보여요)" },
+      { kind: "rich", key: "text", label: "문단 (글머리가 없을 때 보입니다)" },
       ...imageFields(),
       listField("subtext", "글머리", "글머리", [{ kind: "text", key: "text", label: "글" }], 0, 8),
     ]),
@@ -19,7 +19,7 @@ const type15: CmsType = {
     title: titleDefault,
     contents: [
       { tit: "칸 1", text: "설명을 입력해 보세요.", ...imageDefaults, subtext: [{ text: "글머리 1" }, { text: "글머리 2" }] },
-      { tit: "칸 2", text: "글머리가 없으면 이 문단이 보여요.", ...imageDefaults, subtext: [] },
+      { tit: "칸 2", text: "글머리가 없으면 이 문단이 보입니다.", ...imageDefaults, subtext: [] },
       { tit: "칸 3", text: "설명을 입력해 보세요.", ...imageDefaults, subtext: [{ text: "글머리 1" }] },
     ],
   },

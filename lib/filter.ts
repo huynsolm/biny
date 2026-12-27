@@ -19,7 +19,7 @@ export function groupProjects(projects: ProjectMeta[]): {
 
 // 화면의 빈 결과 안내와 스크린 리더용 안내가 같은 문구를 쓰도록 한 곳에서 만든다.
 export function describeResult(count: number): string {
-  return count === 0 ? "해당하는 프로젝트가 아직 없어요." : `프로젝트 ${count}개`;
+  return count === 0 ? "해당하는 프로젝트가 아직 없습니다." : `프로젝트 ${count}개`;
 }
 
 // 두 묶음으로 나눠 보여 줄 때의 안내 문구. 한쪽만 있으면 묶음 설명은 생략한다.

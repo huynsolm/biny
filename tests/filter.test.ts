@@ -78,7 +78,7 @@ describe("describeGroupResult", () => {
   });
 
   test("says nothing matched when both groups are empty", () => {
-    expect(describeGroupResult(0, 0)).toBe("해당하는 프로젝트가 아직 없어요.");
+    expect(describeGroupResult(0, 0)).toBe("해당하는 프로젝트가 아직 없습니다.");
   });
 });
 
@@ -89,6 +89,6 @@ describe("describeResult", () => {
   });
 
   test("says nothing matched when the count is zero", () => {
-    expect(describeResult(0)).toBe("해당하는 프로젝트가 아직 없어요.");
+    expect(describeResult(0)).toBe("해당하는 프로젝트가 아직 없습니다.");
   });
 });

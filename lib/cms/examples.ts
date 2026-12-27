@@ -14,7 +14,7 @@ const EXAMPLES = new Map<string, CmsExample>([
         imageMobile: "",
         description: "새봄의원 진료 안내입니다.<br>방문 전에 진료 시간을 확인해 주세요.",
       },
-      note: "홈페이지 진료실의 가상 병원 새봄의원 공지를 불러왔어요. 글을 바꿔 보세요.",
+      note: "홈페이지 진료실의 가상 병원 새봄의원 공지를 불러왔습니다. 글을 바꿔 보세요.",
     },
   ],
 ]);
