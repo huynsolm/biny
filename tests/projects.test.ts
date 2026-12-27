@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { fileURLToPath } from "node:url";
-import { compareProjects, getAllProjects, getProject } from "@/lib/projects";
+import { adjacentProjects, compareProjects, getAllProjects, getProject } from "@/lib/projects";
 import type { ProjectMeta } from "@/lib/types";
 
 const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
@@ -91,5 +91,29 @@ describe("projects loader", () => {
     expect(project!.content).not.toContain("---");
     expect(project!.content).toContain("본문 Zeta");
     expect(project!.meta.slug).toBe("zeta");
+  });
+});
+
+describe("adjacentProjects", () => {
+  // 목록 화면처럼 대표 프로젝트를 먼저, 작은 실험을 뒤에 둔 순서를 따른다.
+  const list: ProjectMeta[] = [
+    meta(1, "a"),
+    { ...meta(2, "x"), group: "experiment" },
+    meta(3, "b"),
+  ];
+
+  test("follows the order shown in the project list", () => {
+    const { prev, next } = adjacentProjects(list, "b");
+    expect(prev?.slug).toBe("a");
+    expect(next?.slug).toBe("x");
+  });
+
+  test("has no link past either end", () => {
+    expect(adjacentProjects(list, "a").prev).toBeNull();
+    expect(adjacentProjects(list, "x").next).toBeNull();
+  });
+
+  test("returns no links for an unknown slug", () => {
+    expect(adjacentProjects(list, "nope")).toEqual({ prev: null, next: null });
   });
 });

@@ -1,3 +1,4 @@
+import { groupProjects } from "./filter";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -79,6 +80,18 @@ function listFiles(dir: string): string[] {
 
 export function compareProjects(a: ProjectMeta, b: ProjectMeta): number {
   return a.order - b.order || a.slug.localeCompare(b.slug);
+}
+
+// 상세 페이지의 이전/다음은 목록에 보이는 순서(대표 프로젝트, 그다음 작은 실험)를 따른다.
+export function adjacentProjects(
+  projects: ProjectMeta[],
+  slug: string,
+): { prev: ProjectMeta | null; next: ProjectMeta | null } {
+  const { featured, experiments } = groupProjects(projects);
+  const shown = [...featured, ...experiments];
+  const at = shown.findIndex((project) => project.slug === slug);
+  if (at < 0) return { prev: null, next: null };
+  return { prev: shown[at - 1] ?? null, next: shown[at + 1] ?? null };
 }
 
 export function getProjectSlugs(dir: string = DEFAULT_DIR): string[] {

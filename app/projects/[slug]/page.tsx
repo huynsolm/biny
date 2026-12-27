@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getProject, getProjectSlugs } from "@/lib/projects";
+import { adjacentProjects, getAllProjects, getProject, getProjectSlugs } from "@/lib/projects";
 import styles from "./page.module.css";
 
 // 파일 개수만큼 빌드 시점에 페이지를 미리 만든다. 목록에 없는 슬러그는 404.
@@ -15,14 +15,16 @@ export function generateStaticParams(): { slug: string }[] {
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
   const title = `${project.meta.title} | 김영빈`;
   const description = project.meta.summary;
   // 상세 페이지를 공유했을 때 홈이 아니라 이 프로젝트의 미리보기가 나오도록 openGraph도 따로 지정한다.
-  return { title, description, openGraph: { title, description, type: "website", locale: "ko_KR" } };
+  // openGraph를 새로 지정하면 상위의 공유 그림이 빠지므로 이어받는다.
+  const images = (await parent).openGraph?.images;
+  return { title, description, openGraph: { title, description, type: "website", locale: "ko_KR", images } };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -31,6 +33,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const { meta, content } = project;
+  const { prev, next } = adjacentProjects(getAllProjects(), slug);
 
   return (
     <main id="main" className={`container ${styles.page}`}>
@@ -81,6 +84,20 @@ export default async function ProjectPage({ params }: Props) {
       <div className={styles.prose}>
         <MDXRemote source={content} />
       </div>
+      <nav className={styles.pager} aria-label="다른 프로젝트">
+        {prev && (
+          <Link href={`/projects/${prev.slug}`} className={styles.pagerLink}>
+            <span>&larr; 이전 프로젝트</span>
+            {prev.title}
+          </Link>
+        )}
+        {next && (
+          <Link href={`/projects/${next.slug}`} className={`${styles.pagerLink} ${styles.pagerNext}`}>
+            <span>다음 프로젝트 &rarr;</span>
+            {next.title}
+          </Link>
+        )}
+      </nav>
     </main>
   );
 }

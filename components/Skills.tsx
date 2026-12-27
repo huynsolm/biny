@@ -8,8 +8,8 @@ const GROUPS: { label: string; items: string[] }[] = [
     items: ["HTML", "CSS / SCSS", "Gulp", "Babel", "반응형 UI", "접근성·브라우저 점검", "CMS 운영"],
   },
   {
-    label: "익히는 중",
-    items: ["React", "Next.js", "TypeScript"],
+    label: "개인 프로젝트로 구현",
+    items: ["React", "Next.js", "TypeScript", "Vitest", "Playwright"],
   },
 ];
 

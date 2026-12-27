@@ -10,11 +10,11 @@ const plex = IBM_Plex_Sans_KR({ variable: "--font-plex", weight: ["400", "600"],
 
 export const metadata: Metadata = {
   title: "김영빈 | 포트폴리오",
-  description: "반응형·접근성·CMS 운영 경험을 바탕으로 React와 Next.js로 화면을 만듭니다.",
-  // 링크를 메신저나 메일에 붙였을 때 보이는 미리보기 문구. 이미지는 아직 만들지 않는다.
+  description: "병원 1,000여 곳의 홈페이지를 유지보수해 온 웹 퍼블리셔 김영빈의 포트폴리오입니다.",
+  // 링크를 메신저나 메일에 붙였을 때 보이는 미리보기 문구. 그림은 app/opengraph-image.png.
   openGraph: {
     title: "김영빈 | 포트폴리오",
-    description: "반응형·접근성·CMS 운영 경험을 바탕으로 React와 Next.js로 화면을 만듭니다.",
+    description: "병원 1,000여 곳의 홈페이지를 유지보수해 온 웹 퍼블리셔 김영빈의 포트폴리오입니다.",
     type: "website",
     locale: "ko_KR",
   },
