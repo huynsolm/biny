@@ -53,18 +53,8 @@
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 8.25rem minmax(0, 1fr);
-  gap: 0.75rem;
   padding: 0.8125rem 0;
   border-top: 1px solid var(--color-line);
-}
-
-.when,
-.how {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .what,
@@ -74,6 +64,20 @@
 
 .what {
   font-weight: 600;
+}
+
+a.what {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+a.what:hover {
+  color: var(--color-accent-hover);
+}
+
+.how {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
 }
 
 .works {
@@ -113,12 +117,5 @@
   .columns,
   .works {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 30rem) {
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
   }
 }

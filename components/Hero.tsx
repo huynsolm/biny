@@ -4,22 +4,50 @@ import styles from "./Hero.module.css";
 
 const EMAIL = "salbulkyb@gmail.com";
 
-// 병원 안내판처럼 날짜, 곳, 한 일 순서로 읽히게 한 두 개의 표.
-const COLUMNS = [
+type Row = { what: string; how: string; href?: string };
+
+const COLUMNS: { title: string; rows: Row[] }[] = [
   {
-    title: "해 온 일",
+    title: "실무에서 한 일",
     rows: [
-      { when: "2010.01 ~ 2014.11", what: "맥스마인", how: "웹 퍼블리싱" },
-      { when: "2020.12 ~ 현재", what: "웹 퍼블리싱", how: "병원 홈페이지와 CMS 운영" },
-      { when: "제작 환경", what: "8개 스킨 템플릿", how: "Gulp" },
+      { what: "병원 홈페이지·CMS 운영", how: "메인 리뉴얼, 페이지 추가, 콘텐츠와 UI 업데이트를 했습니다." },
+      { what: "반응형 홈페이지 제작", how: "리뉴얼을 포함해 공통 스킨과 개별 디자인을 함께 다뤘습니다." },
+      {
+        what: "제작 템플릿 구축",
+        how: "반복되는 구조를 Gulp 템플릿으로 묶어 8개 스킨을 한 환경에서 확인하게 했습니다.",
+        href: "/projects/gulp-template",
+      },
+      {
+        what: "이미지 최적화",
+        how: "병원 사이트 이미지 14장을 WebP로 바꿔 8.10MB에서 2.78MB로 줄였습니다.",
+        href: "/projects/image-optimization",
+      },
+      { what: "앱 UI 유지보수", how: "메신저 앱과 위치·도면 기반 업무 화면을 작업했습니다." },
     ],
   },
   {
-    title: "넓히는 일",
+    title: "직접 만든 것",
     rows: [
-      { when: "개인 프로젝트", what: "이 포트폴리오", how: "Next.js, TypeScript" },
-      { when: "개인 프로젝트", what: "CMS 컴포넌트 미리보기", how: "React" },
-      { when: "개인 프로젝트", what: "Viewport Watch", how: "Playwright" },
+      {
+        what: "CMS 컴포넌트 미리보기",
+        how: "컴포넌트 타입 25개의 HTML과 화면을 바로 확인하는 React 도구입니다.",
+        href: "/projects/react-cms-preview",
+      },
+      {
+        what: "Viewport Watch",
+        how: "기준 화면과 달라진 곳을 기록하는 CLI입니다. TypeScript, Playwright",
+        href: "/projects/viewport-watch",
+      },
+      {
+        what: "홈페이지 진료실",
+        how: "고장 난 가상 병원 화면을 고쳐 보는 자기소개 사이트입니다.",
+        href: "/projects/homepage-clinic",
+      },
+      {
+        what: "이 포트폴리오",
+        how: "Next.js, TypeScript, MDX로 만들고 테스트를 붙였습니다.",
+        href: "/projects/this-portfolio",
+      },
     ],
   },
 ];
@@ -38,7 +66,7 @@ export default function Hero() {
         <span className={styles.next}>지금은 React와 Next.js로 넓히고 있습니다.</span>
       </h1>
       <p className={styles.lead}>
-        이력과 작업을 한 곳에 정리했습니다.{" "}
+        웹 퍼블리싱 경력은 10년이 넘습니다. 이력과 작업을 한 곳에 정리했습니다.{" "}
         <a href={`mailto:${EMAIL}`} className={styles.mail}>
           메일 보내기
         </a>
@@ -51,11 +79,14 @@ export default function Hero() {
             <ul className={styles.rows}>
               {column.rows.map((row) => (
                 <li key={row.what} className={styles.row}>
-                  <span className={styles.when}>{row.when}</span>
-                  <span>
+                  {row.href ? (
+                    <Link href={row.href} className={styles.what}>
+                      {row.what}
+                    </Link>
+                  ) : (
                     <strong className={styles.what}>{row.what}</strong>
-                    <span className={styles.how}>{row.how}</span>
-                  </span>
+                  )}
+                  <span className={styles.how}>{row.how}</span>
                 </li>
               ))}
             </ul>
