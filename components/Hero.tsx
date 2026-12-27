@@ -4,7 +4,7 @@ import styles from "./Hero.module.css";
 
 const EMAIL = "salbulkyb@gmail.com";
 
-type Row = { what: string; how: string; href?: string };
+type Row = { what: string; how?: string; href?: string };
 
 const COLUMNS: { title: string; rows: Row[] }[] = [
   {
@@ -19,7 +19,6 @@ const COLUMNS: { title: string; rows: Row[] }[] = [
       },
       {
         what: "이미지 최적화",
-        how: "병원 사이트 이미지 14장을 WebP로 바꿔 8.10MB에서 2.78MB로 줄였습니다.",
         href: "/projects/image-optimization",
       },
       { what: "앱 UI 유지보수", how: "메신저 앱과 위치·도면 기반 업무 화면을 작업했습니다." },
@@ -66,9 +65,8 @@ export default function Hero() {
         <span className={styles.next}>지금은 React와 Next.js로 넓히고 있습니다.</span>
       </h1>
       <p className={styles.lead}>
-        웹 퍼블리싱 경력은 10년이 넘습니다. 이력과 작업을 한 곳에 정리했습니다.{" "}
         <a href={`mailto:${EMAIL}`} className={styles.mail}>
-          메일 보내기
+          메일로 연락하기
         </a>
       </p>
 
@@ -86,7 +84,7 @@ export default function Hero() {
                   ) : (
                     <strong className={styles.what}>{row.what}</strong>
                   )}
-                  <span className={styles.how}>{row.how}</span>
+                  {row.how && <span className={styles.how}>{row.how}</span>}
                 </li>
               ))}
             </ul>
