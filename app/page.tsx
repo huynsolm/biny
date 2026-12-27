@@ -3,7 +3,6 @@ import Career from "@/components/Career";
 import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import Method from "@/components/Method";
-import Operations from "@/components/Operations";
 import ProjectList from "@/components/ProjectList";
 import SectionHeading from "@/components/SectionHeading";
 import Skills from "@/components/Skills";
@@ -24,7 +23,6 @@ export default function Home() {
       </section>
       <About />
       <Career />
-      <Operations />
       <Skills />
       <Method />
       <Contact />
