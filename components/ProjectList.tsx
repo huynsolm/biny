@@ -69,7 +69,13 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
           {experiments.length > 0 && (
             <details className={styles.more}>
               <summary className={styles.summary}>
-                <span>작은 도구와 실험 · {experiments.length}</span>
+                <span>
+                  <span className={styles.summaryTitle}>작은 도구와 실험 · {experiments.length}</span>
+                  {/* 접혀 있어도 안에 무엇이 있는지 보이게 이름을 적는다. */}
+                  <span className={styles.summaryNames}>
+                    {experiments.map((project) => project.title).join(", ")}
+                  </span>
+                </span>
               </summary>
               <ul className={styles.list} aria-label="작은 도구와 실험">
                 {experiments.map(renderItem)}
