@@ -150,9 +150,7 @@ a.what:hover {
   column-gap: 1rem;
 }
 
-.sites a {
-  display: block;
+.sites li {
   padding-block: 0.625rem;
   border-top: 1px solid var(--color-line);
-  text-underline-offset: 4px;
 }
