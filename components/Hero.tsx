@@ -1,17 +1,26 @@
+import PublishingSites from "./PublishingSites";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Hero.module.css";
 
 const EMAIL = "salbulkyb@gmail.com";
 
-type Row = { what: string; how?: string; href?: string };
+type Row = { what: string; how?: string; examples?: boolean; href?: string };
 
 const COLUMNS: { title: string; rows: Row[] }[] = [
   {
     title: "실무에서 한 일",
     rows: [
-      { what: "병원 홈페이지·CMS 운영", how: "메인 리뉴얼, 페이지 추가, 콘텐츠와 UI 업데이트를 했고 고객지원, 사업부, 개발 담당자와 협업했습니다." },
-      { what: "반응형 홈페이지 제작", how: "리뉴얼을 포함해 공통 스킨과 개별 디자인을 함께 다뤘습니다." },
+      { what: "병원 홈페이지 유지보수·CMS 운영", how: "메인 리뉴얼, 페이지 추가, 콘텐츠와 UI 업데이트를 했고 고객지원, 사업부, 개발 담당자와 협업했습니다." },
+      {
+        what: "반응형 홈페이지 퍼블리싱",
+        how: "힐리언스는 PC와 모바일 화면을, 이지메디컴과 유니와인은 전체 페이지를 맡았습니다.",
+        examples: true,
+      },
+      {
+        what: "메디세이 메신저 및 홈페이지 유지보수",
+        how: "메디세이 메신저와 홈페이지의 화면을 수정하고 관리했습니다.",
+      },
       {
         what: "제작 템플릿 구축",
         how: "반복되는 구조를 Gulp 템플릿으로 묶어 8개 스킨을 한 환경에서 확인하게 했습니다.",
@@ -21,7 +30,7 @@ const COLUMNS: { title: string; rows: Row[] }[] = [
         what: "이미지 최적화",
         href: "/projects/image-optimization",
       },
-      { what: "앱 UI 유지보수", how: "메신저 앱과 위치·도면 기반 업무 화면을 작업했습니다." },
+      { what: "앱 UI 유지보수", how: "위치와 도면을 활용하는 업무용 앱의 화면을 수정했습니다." },
     ],
   },
   {
@@ -53,19 +62,22 @@ const COLUMNS: { title: string; rows: Row[] }[] = [
 
 const WORKS = [
   { slug: "gulp-template", image: "gulp-template", title: "병원 홈페이지 템플릿" },
-  { slug: "ezmedicom", image: "ezmedicom", title: "헬스케어 SCM 기업 사이트" },
-  { slug: "yuni-wine", image: "yuni-wine", title: "와인 브랜드 사이트" },
+  { slug: "ezmedicom", image: "ezmedicom", title: "이지메디컴 기업 홈페이지" },
+  { slug: "yuni-wine", image: "yuni-wine", title: "유니와인 브랜드 홈페이지" },
 ];
 
 export default function Hero() {
   return (
     <section className={`container ${styles.hero}`} aria-labelledby="hero-title">
       <h1 id="hero-title" className={styles.title}>
-        병원 홈페이지를 만들고 운영해 온{" "}
-        <span className={styles.next}>웹 퍼블리셔 김영빈입니다.</span>
+        웹 퍼블리셔 김영빈입니다.
       </h1>
+      <p className={styles.intro}>
+        병원 1,000여 곳의 홈페이지를 유지보수해 왔습니다.{" "}
+        <span>병원 40여 곳의 홈페이지는 반응형으로 직접 만들었습니다.</span>
+      </p>
+      <p className={styles.lead}>지금은 React로 CMS 미리보기 도구를 만들고, Next.js로 이 포트폴리오를 다듬고 있습니다.</p>
       <p className={styles.lead}>
-        반복되는 작업을 줄이려고 제작 템플릿과 CMS 도구를 직접 만들었습니다.{" "}
         <a href={`mailto:${EMAIL}`} className={styles.mail}>
           메일로 연락하기
         </a>
@@ -86,6 +98,7 @@ export default function Hero() {
                     <strong className={styles.what}>{row.what}</strong>
                   )}
                   {row.how && <span className={styles.how}>{row.how}</span>}
+                  {row.examples && <PublishingSites />}
                 </li>
               ))}
             </ul>
