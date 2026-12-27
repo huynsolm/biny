@@ -61,10 +61,11 @@ export default function Hero() {
   return (
     <section className={`container ${styles.hero}`} aria-labelledby="hero-title">
       <h1 id="hero-title" className={styles.title}>
-        병원 홈페이지를 만들고 운영해 온 웹퍼블리셔입니다.{" "}
-        <span className={styles.next}>지금은 React와 Next.js로 넓히고 있습니다.</span>
+        병원 홈페이지를 만들고 운영해 온{" "}
+        <span className={styles.next}>웹 퍼블리셔 김영빈입니다.</span>
       </h1>
       <p className={styles.lead}>
+        반복되는 작업을 줄이려고 제작 템플릿과 CMS 도구를 직접 만들었습니다.{" "}
         <a href={`mailto:${EMAIL}`} className={styles.mail}>
           메일로 연락하기
         </a>

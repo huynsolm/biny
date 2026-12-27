@@ -21,8 +21,7 @@ export default function About() {
           지금은 React, Next.js, TypeScript로 직접 만들어 보며 익히고 있습니다.
         </p>
         <p>
-          이 사이트도 그렇게 익히면서 만들었습니다. 무엇을 왜 골랐는지는 프로젝트마다 적어
-          두었습니다.
+          이 사이트도 그렇게 익히면서 만들었습니다.
         </p>
         <p className={styles.more}>
           더 자세한 퍼블리싱 기록은{" "}
