@@ -5,12 +5,12 @@
   --color-line: #d5ddd8;
   --color-control: #6f7a73;
   --color-text: #1d2420;
-  --color-text-muted: #56605a;
+  --color-text-muted: #414a45;
   --color-accent: #1f5c45;
   --color-accent-hover: #16432f;
   --color-on-accent: #ffffff;
 
-  --font-body: var(--font-plex), system-ui, sans-serif;
+  --font-body: "Pretendard Variable", system-ui, sans-serif;
   /* 고정폭 글꼴은 실제 코드(HTML 소스, pre, code)에만 쓴다. */
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, var(--font-body), monospace;
 

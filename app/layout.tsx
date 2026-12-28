@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_KR } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+// 한글과 영문을 한 가족으로 그린다. 화면에 쓰인 글자 조각만 내려받는다. 디자인 규칙은 MASTER.md에 있다.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
-
-// 한글과 영문을 한 가족으로 그린다. 디자인 규칙은 MASTER.md에 있다.
-const plex = IBM_Plex_Sans_KR({ variable: "--font-plex", weight: ["400", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "김영빈 | 포트폴리오",
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={plex.variable}>
+    <html lang="ko">
       <body>
         <a href="#main" className="skip-link">
           본문으로 건너뛰기

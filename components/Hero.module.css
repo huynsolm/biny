@@ -49,7 +49,7 @@
 .heading {
   margin-bottom: 0.75rem;
   color: var(--color-accent);
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .rows,
@@ -84,7 +84,7 @@ a.what:hover {
 
 .how {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .works {
@@ -96,7 +96,7 @@ a.what:hover {
 
 .work {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   text-decoration: none;
 }
 
@@ -133,7 +133,7 @@ a.what:hover {
 
 .sites {
   margin-top: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .sites summary {

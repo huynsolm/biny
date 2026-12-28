@@ -1,6 +1,6 @@
 .footer {
   background: var(--color-bg);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .inner {
@@ -25,5 +25,5 @@
 
 .built {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
