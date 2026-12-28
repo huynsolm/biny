@@ -29,7 +29,7 @@
 
 .period {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -41,8 +41,43 @@
 
 .detail {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
+}
+
+.companies,
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companies {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.company {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.company .period {
+  margin-left: var(--space-2);
+  font-weight: 400;
+}
+
+.tasks {
+  max-width: 68ch;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.tasks li + li {
+  margin-top: var(--space-1);
 }
 
 @media (max-width: 55.999rem) {
