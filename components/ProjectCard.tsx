@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/types";
+import motion from "@/styles/projectMotion.module.css";
 import styles from "./ProjectCard.module.css";
 
 const KIND_LABEL: Record<ProjectMeta["kind"], string> = {
@@ -10,9 +11,9 @@ const KIND_LABEL: Record<ProjectMeta["kind"], string> = {
 
 export default function ProjectCard({ project }: { project: ProjectMeta }) {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${motion.item}`}>
       {project.image ? (
-        <div className={styles.thumb}>
+        <div className={`${styles.thumb} ${motion.preview}`}>
           <Image
             src={project.image}
             alt={project.imageAlt ?? ""}

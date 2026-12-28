@@ -1,6 +1,7 @@
 import PublishingSites from "./PublishingSites";
 import Image from "next/image";
 import Link from "next/link";
+import motion from "@/styles/projectMotion.module.css";
 import styles from "./Hero.module.css";
 
 const EMAIL = "salbulkyb@gmail.com";
@@ -109,8 +110,8 @@ export default function Hero() {
       <ul className={styles.works} aria-label="작업 화면">
         {WORKS.map((work, index) => (
           <li key={work.slug}>
-            <Link href={`/projects/${work.slug}`} className={styles.work}>
-              <span className={styles.shot}>
+            <Link href={`/projects/${work.slug}`} className={`${styles.work} ${motion.item}`}>
+              <span className={`${styles.shot} ${motion.preview}`}>
                 <Image
                   src={`/images/${work.image}.jpg`}
                   alt=""

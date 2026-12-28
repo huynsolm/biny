@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { adjacentProjects, getAllProjects, getProject, getProjectSlugs } from "@/lib/projects";
+import motion from "@/styles/projectMotion.module.css";
 import styles from "./page.module.css";
 
 // 파일 개수만큼 빌드 시점에 페이지를 미리 만든다. 목록에 없는 슬러그는 404.
@@ -70,7 +71,7 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </header>
       {meta.image && (
-        <figure className={styles.figure}>
+        <figure className={`${styles.figure} ${motion.detail}`}>
           <Image
             src={meta.image}
             alt={meta.imageAlt ?? ""}
