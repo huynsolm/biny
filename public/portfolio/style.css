@@ -92,7 +92,6 @@ figcaption,.note{margin-top:14px;font-size:14px;color:var(--mute)}
 .years i{height:26px;background:#fff}
 .years li:nth-child(5) i{background:var(--mint)}
 .years b{text-align:right}
-.dark .note{color:#d6e5e1}
 .care h3+p{margin-top:10px}
 .care p+h3{margin-top:36px}
 ol{counter-reset:s;margin-top:10px}
