@@ -13,7 +13,7 @@ export default function HeroIntro() {
         병원 1,000여 곳의 홈페이지를 유지보수해 왔습니다.{" "}
         <span>병원 40여 곳의 홈페이지는 반응형으로 직접 만들었습니다.</span>
       </p>
-      <p className={styles.lead}>지금은 React로 CMS 미리보기 도구를 만들고, Next.js로 이 포트폴리오를 다듬고 있습니다.</p>
+      <p className={styles.lead}>지금은 React로 CMS 미리보기 도구를 만듭니다. Next.js로 이 포트폴리오도 다듬고 있습니다.</p>
       <p className={styles.lead}>
         <a href={`mailto:${EMAIL}`} className={styles.mail}>
           메일로 연락하기
