@@ -41,7 +41,7 @@ export const CAPTURES: Record<string, Capture> = {
   "yuni-wine": {
     mobile: {
       src: "/images/yuni-wine-m.jpg",
-      alt: "유니와인 사이트의 모바일 첫 화면. 메뉴가 버튼 하나로 접히고 포도밭 사진 위에 와인 소개 문구가 있으며, 아래로 와인 목록이 이어집니다.",
+      alt: "유니와인 사이트의 모바일 첫 화면. 메뉴가 버튼 하나로 접히고 포도밭 사진 위에 와인 소개 문구가 있습니다. 아래로 와인 목록이 이어집니다.",
     },
     pcDate: "2026년 10월 촬영",
     mobileDate: "2026년 12월 촬영",
