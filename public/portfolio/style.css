@@ -12,14 +12,16 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;color:var(--green);left:16px;top:-60px;z-index:9;padding:10px 16px;background:#fff}
 .skip:focus{top:12px}
-.band,.hero{padding-inline:max(5vw,20px,calc((100vw - 1240px)/2))}
+.band,.hero,.toc{padding-inline:max(5vw,20px,calc((100vw - 1240px)/2))}
 .band{padding-block:clamp(56px,8vw,112px)}
 
 .hero{background:var(--deep);color:#fff;overflow:hidden}
 nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:14px}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 .brand{margin-right:auto;font-size:19px}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
+.toc{padding-block:6px;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.toc a{font-weight:400}
 .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,88px)}
 h1{font-size:clamp(38px,4.6vw,60px);line-height:1.12;letter-spacing:-.03em;font-weight:600}
 .me{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:18px}
@@ -109,7 +111,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:600px){
   body{font-size:16px}
-  nav{gap:0 18px}nav a{font-size:15px}.brand{flex-basis:100%;font-size:18px}
+  nav{gap:0 14px}nav a{font-size:14px}.brand{flex-basis:100%;font-size:18px}
   .sites{grid-template-columns:minmax(0,1fr)}
   .thumbs{gap:28px 16px}
   .thumbs li{grid-template-columns:minmax(0,1fr)}
