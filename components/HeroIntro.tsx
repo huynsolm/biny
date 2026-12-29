@@ -2,7 +2,7 @@ import styles from "./Hero.module.css";
 
 const EMAIL = "salbulkyb@gmail.com";
 
-// 소개 문장과 메일 링크. 첫 화면과 배치 시안(/concept)이 같은 글을 쓴다.
+// 첫 화면의 소개 문장과 메일 링크.
 export default function HeroIntro() {
   return (
     <>
