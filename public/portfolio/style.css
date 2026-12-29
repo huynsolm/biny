@@ -80,12 +80,6 @@ figcaption,.note{margin-top:14px;font-size:14px;color:var(--mute)}
 .recent img{border-radius:8px}
 .recent p:not(.when){margin-top:12px}
 .num{display:block;font-size:36px;line-height:1.2;color:var(--green);letter-spacing:-.03em}
-.weigh{margin-top:16px}
-.weigh li{display:grid;grid-template-columns:1.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
-.weigh li+li{margin-top:6px}
-.weigh i{height:22px;background:#b9c7bf}
-.weigh .after i{background:var(--green)}
-.weigh b{text-align:right}
 
 .dark{background:var(--deep);color:#fff}
 .care{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,88px);margin-top:clamp(32px,4vw,56px)}
