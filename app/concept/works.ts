@@ -21,7 +21,7 @@ export function pickWorks(projects: ProjectMeta[], captures: Record<string, Capt
       role,
       stack,
       pc: { src: image, alt: imageAlt ?? "", date: capture?.pcDate },
-      mobile: capture && { ...capture.mobile, date: capture.mobileDate },
+      mobile: capture?.mobile && { ...capture.mobile, date: capture.mobileDate },
     };
   });
 }

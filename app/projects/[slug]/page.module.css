@@ -85,17 +85,17 @@
 }
 
 .figure {
-  position: relative;
-  aspect-ratio: 16 / 10;
   max-width: 52rem;
   margin: 0 0 var(--space-5);
   border: 1px solid var(--color-line);
   overflow: hidden;
 }
 
+/* 캡처마다 비율이 달라서 자르지 않고 원래 비율대로 보여 준다. */
 .figureImage {
-  object-fit: cover;
-  object-position: top;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .prose {

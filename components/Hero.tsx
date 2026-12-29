@@ -11,15 +11,17 @@ const COLUMNS: { title: string; rows: Row[] }[] = [
   {
     title: "실무에서 한 일",
     rows: [
-      { what: "병원 홈페이지 유지보수·CMS 운영", how: "메인 리뉴얼, 페이지 추가, 콘텐츠와 UI 업데이트를 했고 고객지원, 사업부, 개발 담당자와 협업했습니다." },
+      { what: "병원 홈페이지 유지보수·CMS 운영", how: "2020년 12월부터 약 4,800건을 처리했습니다. 메인 리뉴얼, 페이지 추가, 콘텐츠와 UI 업데이트를 했고 고객지원, 사업부, 개발 담당자와 협업했습니다.", href: "/projects/hospital-maintenance" },
       {
         what: "반응형 홈페이지 퍼블리싱",
         how: "힐리언스는 PC와 모바일 화면을, 이지메디컴과 유니와인은 전체 페이지를 맡았습니다.",
         examples: true,
+        href: "/projects/hospital-sites",
       },
       {
         what: "메디세이 메신저 및 홈페이지 유지보수",
         how: "메디세이 메신저와 홈페이지의 화면을 수정하고 관리했습니다.",
+        href: "/projects/medisay",
       },
       {
         what: "제작 템플릿 구축",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { adjacentProjects, getAllProjects, getProject, getProjectSlugs } from "@/lib/projects";
+import SiteShots from "@/components/SiteShots";
 import motion from "@/styles/projectMotion.module.css";
 import styles from "./page.module.css";
 
@@ -75,7 +76,8 @@ export default async function ProjectPage({ params }: Props) {
           <Image
             src={meta.image}
             alt={meta.imageAlt ?? ""}
-            fill
+            width={1280}
+            height={800}
             sizes="(min-width: 60rem) 52rem, 100vw"
             className={styles.figureImage}
             priority
@@ -83,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
         </figure>
       )}
       <div className={styles.prose}>
-        <MDXRemote source={content} />
+        <MDXRemote source={content} components={{ SiteShots }} />
       </div>
       <nav className={styles.pager} aria-label="다른 프로젝트">
         {prev && (

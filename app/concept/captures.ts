@@ -1,5 +1,5 @@
 export type Capture = {
-  mobile: { src: string; alt: string };
+  mobile?: { src: string; alt: string };
   // 다른 회사의 공개 사이트는 바뀔 수 있어 촬영한 때를 그림 아래에 적는다.
   pcDate?: string;
   mobileDate?: string;
@@ -13,6 +13,14 @@ export const CAPTURES: Record<string, Capture> = {
       alt: 'Gulp 템플릿 데모 페이지의 모바일 첫 화면. "Eight skins. One workflow." 제목이 세 줄로 놓이고 그 아래로 설명과 스킨 목록이 한 줄로 이어집니다.',
     },
   },
+  "hospital-sites": {
+    mobile: {
+      src: "/images/hospital-01-m.webp",
+      alt: "미래로21병원 홈페이지의 모바일 첫 화면. 병원 건물 전경 아래로 진료센터 카드가 옆으로 이어집니다.",
+    },
+    pcDate: "2026년 12월 촬영",
+    mobileDate: "2026년 12월 촬영",
+  },
   ezmedicom: {
     mobile: {
       src: "/images/ezmedicom-m.jpg",
@@ -21,6 +29,15 @@ export const CAPTURES: Record<string, Capture> = {
     pcDate: "2026년 10월 촬영",
     mobileDate: "2026년 12월 촬영",
   },
+  medisay: {
+    mobile: {
+      src: "/images/medisay-m.webp",
+      alt: "메디세이 소개 페이지의 모바일 첫 화면. 파란 바탕에 소개 문구와 노란 버튼이 한 줄로 놓입니다.",
+    },
+    pcDate: "2026년 12월 촬영",
+    mobileDate: "2026년 12월 촬영",
+  },
+  "health-checkup-landing": { pcDate: "2026년 12월 촬영" },
   "yuni-wine": {
     mobile: {
       src: "/images/yuni-wine-m.jpg",
