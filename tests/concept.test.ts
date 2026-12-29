@@ -46,11 +46,14 @@ describe("pickWorks", () => {
 describe("concept content", () => {
   const works = pickWorks(getAllProjects(), CAPTURES);
 
-  test("shows the six works in order", () => {
+  test("shows the works in order", () => {
     expect(works.map((work) => work.slug)).toEqual([
       "gulp-template",
+      "hospital-sites",
       "ezmedicom",
+      "medisay",
       "yuni-wine",
+      "health-checkup-landing",
       "react-cms-preview",
       "homepage-clinic",
       "this-portfolio",
@@ -59,6 +62,7 @@ describe("concept content", () => {
 
   test.each(Object.entries(CAPTURES))("%s: capture belongs to a listed work and its file exists", (slug, capture) => {
     expect(works.some((work) => work.slug === slug)).toBe(true);
+    if (!capture.mobile) return;
     expect(capture.mobile.alt).not.toBe("");
     expect(fs.existsSync(path.join(process.cwd(), "public", capture.mobile.src))).toBe(true);
   });

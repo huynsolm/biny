@@ -5,7 +5,7 @@ import styles from "./Skills.module.css";
 const GROUPS: { label: string; items: string[] }[] = [
   {
     label: "업무에서 사용",
-    items: ["HTML", "CSS / SCSS", "Gulp", "Babel", "반응형 UI", "접근성·브라우저 점검", "CMS 운영"],
+    items: ["HTML", "CSS / SCSS", "JavaScript / jQuery", "Bootstrap", "Gulp", "Babel", "반응형 UI", "접근성·브라우저 점검", "CMS 운영"],
   },
   {
     label: "개인 프로젝트로 구현",
