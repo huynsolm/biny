@@ -21,7 +21,7 @@
 @media (min-width: 56rem) {
   .row {
     grid-template-columns: 16rem minmax(0, 1fr);
-    align-items: baseline;
+    align-items: start;
   }
 }
 
@@ -32,6 +32,30 @@
 
 .row dd {
   margin: 0;
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icons svg {
+  flex: none;
+  fill: var(--color-accent);
+}
+
+.notes {
+  margin: var(--space-2) 0 0;
 }
 
 @media (max-width: 55.999rem) {
