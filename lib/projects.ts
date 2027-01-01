@@ -6,7 +6,7 @@ import type { Project, ProjectGroup, ProjectKind, ProjectMeta } from "./types";
 
 const DEFAULT_DIR = path.join(process.cwd(), "content", "projects");
 const KINDS: ProjectKind[] = ["publishing", "frontend"];
-const GROUPS: ProjectGroup[] = ["featured", "experiment"];
+const GROUPS: ProjectGroup[] = ["featured", "other"];
 const REQUIRED = ["title", "summary", "kind", "group", "role", "stack", "order"] as const;
 // 파일명이 곧 주소(slug)다. 이 규칙을 지키지 않는 파일은 목록에는 나오는데 상세 페이지는 404가 되므로
 // 목록을 만드는 단계에서 막는다. "../" 같은 경로 탈출도 같은 규칙으로 막는다.
@@ -82,13 +82,13 @@ export function compareProjects(a: ProjectMeta, b: ProjectMeta): number {
   return a.order - b.order || a.slug.localeCompare(b.slug);
 }
 
-// 상세 페이지의 이전/다음은 목록에 보이는 순서(대표 프로젝트, 그다음 작은 실험)를 따른다.
+// 상세 페이지의 이전/다음은 목록에 보이는 순서(대표 프로젝트, 그다음 다른 작업)를 따른다.
 export function adjacentProjects(
   projects: ProjectMeta[],
   slug: string,
 ): { prev: ProjectMeta | null; next: ProjectMeta | null } {
-  const { featured, experiments } = groupProjects(projects);
-  const shown = [...featured, ...experiments];
+  const { featured, others } = groupProjects(projects);
+  const shown = [...featured, ...others];
   const at = shown.findIndex((project) => project.slug === slug);
   if (at < 0) return { prev: null, next: null };
   return { prev: shown[at - 1] ?? null, next: shown[at + 1] ?? null };

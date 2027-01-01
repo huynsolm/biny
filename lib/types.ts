@@ -1,7 +1,7 @@
 export type ProjectKind = "publishing" | "frontend";
 
-// 홈 목록에서 보여 주는 묶음. 대표 프로젝트(featured)와 작은 도구와 실험(experiment).
-export type ProjectGroup = "featured" | "experiment";
+// 홈 목록에서 보여 주는 묶음. 대표 프로젝트(featured)와 다른 작업(other).
+export type ProjectGroup = "featured" | "other";
 
 export type ProjectMeta = {
   slug: string;
