@@ -37,27 +37,27 @@ describe("filterProjects", () => {
 describe("groupProjects", () => {
   const mixed = [
     make("a", "publishing", "featured"),
-    make("b", "frontend", "experiment"),
+    make("b", "frontend", "other"),
     make("c", "frontend", "featured"),
-    make("d", "frontend", "experiment"),
+    make("d", "frontend", "other"),
   ];
 
-  test("splits projects into featured and experiments keeping their order", () => {
-    const { featured, experiments } = groupProjects(mixed);
+  test("splits projects into featured and others keeping their order", () => {
+    const { featured, others } = groupProjects(mixed);
     expect(featured.map((p) => p.slug)).toEqual(["a", "c"]);
-    expect(experiments.map((p) => p.slug)).toEqual(["b", "d"]);
+    expect(others.map((p) => p.slug)).toEqual(["b", "d"]);
   });
 
   test("returns an empty list for a group nothing belongs to", () => {
-    const { featured, experiments } = groupProjects([make("a", "publishing", "featured")]);
+    const { featured, others } = groupProjects([make("a", "publishing", "featured")]);
     expect(featured).toHaveLength(1);
-    expect(experiments).toEqual([]);
+    expect(others).toEqual([]);
   });
 
   test("groups after a kind filter, so the group counts follow the filter", () => {
-    const { featured, experiments } = groupProjects(filterProjects(mixed, "frontend"));
+    const { featured, others } = groupProjects(filterProjects(mixed, "frontend"));
     expect(featured.map((p) => p.slug)).toEqual(["c"]);
-    expect(experiments.map((p) => p.slug)).toEqual(["b", "d"]);
+    expect(others.map((p) => p.slug)).toEqual(["b", "d"]);
   });
 
   test("does not change the input list", () => {
@@ -69,7 +69,7 @@ describe("groupProjects", () => {
 
 describe("describeGroupResult", () => {
   test("announces the total and both group counts", () => {
-    expect(describeGroupResult(6, 5)).toBe("프로젝트 11개 (대표 6개, 작은 도구와 실험 5개)");
+    expect(describeGroupResult(6, 5)).toBe("프로젝트 11개 (대표 6개, 다른 작업 5개)");
   });
 
   test("omits the breakdown when only one group has projects", () => {

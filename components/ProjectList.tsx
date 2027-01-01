@@ -18,13 +18,21 @@ const FILTERS: { value: KindFilter; label: string }[] = [
   { value: "frontend", label: "프론트엔드" },
 ];
 
+const SUMMARY_COUNT = 4;
+
+function summarizeTitles(projects: ProjectMeta[]): string {
+  const names = projects.slice(0, SUMMARY_COUNT).map((project) => project.title).join(", ");
+  const rest = projects.length - SUMMARY_COUNT;
+  return rest > 0 ? `${names} 외 ${rest}개` : names;
+}
+
 // 상태(선택된 필터)가 필요한 이 컴포넌트만 클라이언트 컴포넌트로 둔다.
 // 데이터는 서버에서 읽어 props로 받으므로 파일 시스템 코드는 브라우저로 가지 않는다.
 export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
   const [filter, setFilter] = useState<KindFilter>("all");
   const visible = filterProjects(projects, filter);
   // 필터를 먼저 적용하고 나서 묶으므로, 필터 뒤에도 두 묶음의 개수가 맞는다.
-  const { featured, experiments } = groupProjects(visible);
+  const { featured, others } = groupProjects(visible);
   const renderItem = (project: ProjectMeta) => (
     <li key={project.slug}>
       <ProjectCard project={project} />
@@ -48,7 +56,7 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
       </div>
       {/* 필터를 바꾸면 이 영역의 글이 바뀌고, 스크린 리더가 바뀐 내용을 읽어 준다. */}
       <p role="status" className="sr-only">
-        {describeGroupResult(featured.length, experiments.length)}
+        {describeGroupResult(featured.length, others.length)}
       </p>
       {visible.length === 0 ? (
         <p className={styles.empty}>{describeResult(0)}</p>
@@ -62,20 +70,20 @@ export default function ProjectList({ projects }: { projects: ProjectMeta[] }) {
               </ul>
             </div>
           )}
-          {/* 작은 도구와 실험은 처음에는 접어 둔다. details는 키보드와 스크린 리더가 기본으로 다룬다. */}
-          {experiments.length > 0 && (
-            <details className={styles.more}>
+          {/* 다른 작업은 접어 두고, 대표 프로젝트가 없는 필터에서는 펼친다. details는 키보드와 스크린 리더가 기본으로 다룬다. */}
+          {others.length > 0 && (
+            <details key={filter} open={featured.length === 0} className={styles.more}>
               <summary className={styles.summary}>
                 <span>
-                  <span className={styles.summaryTitle}>작은 도구와 실험 · {experiments.length}</span>
+                  <span className={styles.summaryTitle}>다른 작업 · {others.length}</span>
                   {/* 접혀 있어도 안에 무엇이 있는지 보이게 이름을 적는다. */}
                   <span className={styles.summaryNames}>
-                    {experiments.map((project) => project.title).join(", ")}
+                    {summarizeTitles(others)}
                   </span>
                 </span>
               </summary>
-              <ul className={styles.list} aria-label="작은 도구와 실험">
-                {experiments.map(renderItem)}
+              <ul className={styles.list} aria-label="다른 작업">
+                {others.map(renderItem)}
               </ul>
             </details>
           )}

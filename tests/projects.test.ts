@@ -52,7 +52,7 @@ describe("projects loader", () => {
 
   test("getAllProjects passes the group through", () => {
     const groups = Object.fromEntries(getAllProjects(validDir).map((p) => [p.slug, p.group]));
-    expect(groups).toEqual({ zeta: "experiment", alpha: "featured", beta: "featured" });
+    expect(groups).toEqual({ zeta: "other", alpha: "featured", beta: "featured" });
   });
 
   test("getAllProjects throws when stack is not a list", () => {
@@ -95,10 +95,10 @@ describe("projects loader", () => {
 });
 
 describe("adjacentProjects", () => {
-  // 목록 화면처럼 대표 프로젝트를 먼저, 작은 실험을 뒤에 둔 순서를 따른다.
+  // 목록 화면처럼 대표 프로젝트를 먼저, 다른 작업을 뒤에 둔 순서를 따른다.
   const list: ProjectMeta[] = [
     meta(1, "a"),
-    { ...meta(2, "x"), group: "experiment" },
+    { ...meta(2, "x"), group: "other" },
     meta(3, "b"),
   ];
 
