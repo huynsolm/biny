@@ -1,8 +1,6 @@
 import SectionHeading from "./SectionHeading";
 import styles from "./About.module.css";
 
-const OLD_PORTFOLIO = "https://team-library.biny.cloud/portfolio-recruiting-2026/";
-
 export default function About() {
   return (
     <section id="about" className={`container ${styles.about}`} aria-labelledby="about-title">
@@ -24,11 +22,7 @@ export default function About() {
           이 사이트도 그렇게 익히면서 만들었습니다.
         </p>
         <p className={styles.more}>
-          더 자세한 퍼블리싱 기록은{" "}
-          <a href={OLD_PORTFOLIO} target="_blank" rel="noopener noreferrer">
-            기존 포트폴리오
-          </a>
-          에서 볼 수 있습니다.
+          회사에서 만든 화면은 <a href="/portfolio">실무 작업</a>에 모았습니다.
         </p>
       </div>
     </section>
