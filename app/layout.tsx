@@ -19,8 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // 페이지를 옮길 때는 바로 맨 위로 가게 한다. 안 그러면 전환이 상세 그림을 화면 밖으로 보고 건너뛴다.
   return (
-    <html lang="ko">
+    <html lang="ko" data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
           본문으로 건너뛰기

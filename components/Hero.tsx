@@ -1,3 +1,4 @@
+import { Capture, CaptureLink, CaptureScope } from "./CaptureTransition";
 import HeroIntro from "./HeroIntro";
 import PublishingSites from "./PublishingSites";
 import Image from "next/image";
@@ -99,18 +100,22 @@ export default function Hero() {
       <ul className={styles.works} aria-label="작업 화면">
         {WORKS.map((work, index) => (
           <li key={work.slug}>
-            <Link href={`/projects/${work.slug}`} className={`${styles.work} ${motion.item}`}>
-              <span className={`${styles.shot} ${motion.preview}`}>
-                <Image
-                  src={`/images/${work.image}.jpg`}
-                  alt=""
-                  fill
-                  sizes="(max-width: 48rem) 100vw, 22rem"
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
-              </span>
-              {work.title}
-            </Link>
+            <CaptureScope slug={work.slug}>
+              <CaptureLink href={`/projects/${work.slug}`} className={`${styles.work} ${motion.item}`}>
+                <span className={`${styles.shot} ${motion.preview}`}>
+                  <Capture>
+                    <Image
+                      src={`/images/${work.image}.jpg`}
+                      alt=""
+                      fill
+                      sizes="(max-width: 48rem) 100vw, 22rem"
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </Capture>
+                </span>
+                {work.title}
+              </CaptureLink>
+            </CaptureScope>
           </li>
         ))}
       </ul>

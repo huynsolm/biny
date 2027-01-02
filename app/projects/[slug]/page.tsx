@@ -1,4 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -73,15 +74,18 @@ export default async function ProjectPage({ params }: Props) {
       </header>
       {meta.image && (
         <figure className={`${styles.figure} ${motion.detail}`}>
-          <Image
-            src={meta.image}
-            alt={meta.imageAlt ?? ""}
-            width={1280}
-            height={800}
-            sizes="(min-width: 60rem) 52rem, 100vw"
-            className={styles.figureImage}
-            priority
-          />
+          {/* 목록에서 누른 캡처와 이름이 같으면 그 자리에서 이 크기로 이어진다. */}
+          <ViewTransition name={`capture-${slug}`} share="capture" default="none">
+            <Image
+              src={meta.image}
+              alt={meta.imageAlt ?? ""}
+              width={1280}
+              height={800}
+              sizes="(min-width: 60rem) 52rem, 100vw"
+              className={styles.figureImage}
+              priority
+            />
+          </ViewTransition>
         </figure>
       )}
       <div className={styles.prose}>

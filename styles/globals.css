@@ -82,7 +82,26 @@ pre {
   top: var(--space-3);
 }
 
+/* 목록의 캡처가 상세의 큰 그림으로 이어지는 전환. 비율이 다른 그림은 위쪽을 기준으로 잘라 찌그러지지 않게 한다. */
+::view-transition-group(.capture) {
+  animation-duration: 360ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(.capture),
+::view-transition-new(.capture) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }

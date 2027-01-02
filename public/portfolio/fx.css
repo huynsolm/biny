@@ -1,0 +1,62 @@
+/* fx.js가 html에 .fx를 붙였을 때만 적용된다. 인쇄할 때는 쓰지 않는다. */
+.fx-stage{display:none}
+
+@media screen{
+.fx-progress{position:fixed;inset:0 0 auto;z-index:8;height:4px;background:linear-gradient(90deg,var(--green),var(--mint));transform-origin:left;scale:0 1}
+
+/* 첫 화면: 캡처가 사방에서 모인 뒤, 스크롤하면 서로 다른 속도로 흩어진다. */
+.fx .collage{perspective:1200px}
+.fx .collage img{animation:fx-fly 1s cubic-bezier(.2,.8,.2,1) both;transform:translateY(calc(var(--y,0) * var(--k) * 1px))}
+.fx .collage img:nth-child(1){--k:-.12;--from:12% -30%;animation-delay:.1s}
+.fx .collage img:nth-child(2){--k:.1;--from:-22% 30%;animation-delay:.22s}
+.fx .collage img:nth-child(3){--k:-.34;--from:40% 60%;animation-delay:.38s}
+.fx .collage img:nth-child(4){--k:-.22;--from:-70% -40%;animation-delay:.5s}
+.fx .intro h1{animation:fx-up .8s cubic-bezier(.2,.8,.2,1) both}
+.fx .intro :is(.lead,dl div){animation:fx-up .8s cubic-bezier(.2,.8,.2,1) .15s both}
+.fx .intro dl div:nth-child(2){animation-delay:.25s}
+.fx .intro dl div:nth-child(3){animation-delay:.35s}
+@keyframes fx-fly{from{opacity:0;translate:var(--from);scale:.8;rotate:6deg}}
+@keyframes fx-up{from{opacity:0;translate:0 36px}}
+
+.fx .fx-rise{opacity:0;translate:0 44px;transition:opacity .7s ease-out calc(var(--i) * 90ms),translate .7s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 90ms)}
+.fx .fx-rise.fx-in{opacity:1;translate:0 0}
+
+/* PC 화면이 눕혀진 상태에서 서고, 모바일 화면이 뒤따라 올라와 겹친다. */
+.fx .shots{perspective:1400px}
+.fx .shots .pc,.fx .wide>.pc{transform:rotateX(calc((1 - var(--p,0)) * 28deg)) scale(calc(.82 + var(--p,0) * .18));transform-origin:50% 100%;opacity:calc(.25 + var(--p,0) * .75);box-shadow:0 24px 60px #073b3c33}
+.fx .shots .mo{transform:translate(calc((1 - var(--p,0)) * 60%),calc((1 - var(--p,0)) * 55%)) rotate(calc((1 - var(--p,0)) * 14deg))}
+
+.fx .gantt i{scale:0 1;transform-origin:left;transition:scale .8s cubic-bezier(.2,.8,.2,1) .2s}
+.fx .gantt li:nth-child(2) i{transition-delay:.35s}
+.fx .gantt li:nth-child(3) i{transition-delay:.5s}
+.fx .gantt li:nth-child(4) i{transition-delay:.65s}
+.fx .gantt li:nth-child(5) i{transition-delay:.8s}
+.fx .gantt.fx-in i{scale:1 1}
+.fx .years i{scale:0 1;transform-origin:left;transition:scale 1s cubic-bezier(.2,.8,.2,1)}
+.fx .years li:nth-child(2) i{transition-delay:.1s}
+.fx .years li:nth-child(3) i{transition-delay:.2s}
+.fx .years li:nth-child(4) i{transition-delay:.3s}
+.fx .years li:nth-child(5) i{transition-delay:.4s}
+.fx .years li:nth-child(6) i{transition-delay:.5s}
+.fx .years li:nth-child(7) i{transition-delay:.6s}
+.fx .years.fx-in i{scale:1 1}
+
+.fx :is(.thumbs img,.recent img){transition:translate .25s ease-out,box-shadow .25s ease-out}
+.fx :is(.thumbs li,.wide):hover img{translate:0 -8px;box-shadow:0 20px 40px #073b3c33}
+}
+
+/* 넓고 낮지 않은 화면에서만 병원 사례를 고정한다. 글은 오른쪽에서 지나가고 큰 화면은 왼쪽에 남는다. */
+@media screen and (min-width:861px) and (min-height:560px){
+.fx .sites{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,5vw,72px)}
+.fx .fx-stage{display:block;grid-column:1;grid-row:1/span 4;position:sticky;top:calc(50vh - min(21vw,270px));align-self:start;height:min(42vw,540px)}
+.fx .fx-stage .shots{position:absolute;inset:0 0 auto;opacity:0;translate:0 40px;scale:.94;transition:opacity .45s ease-out,translate .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1)}
+.fx .fx-stage .shots.fx-on{opacity:1;translate:0 0;scale:1}
+.fx .fx-stage .shots .pc{transform:none;opacity:1}
+.fx .fx-stage .shots .mo{transform:translateY(120%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .15s}
+.fx .fx-stage .shots.fx-on .mo{transform:none}
+.fx .site{grid-column:2;min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .3s}
+.fx .site.fx-on{opacity:1}
+/* 원래 그림은 화면에서만 감추고 대체 텍스트는 읽히게 둔다. */
+.fx .site .shots{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.fx .site h3{margin-top:0;font-size:clamp(28px,3vw,40px)}
+}
